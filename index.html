@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jornada do Amor</title>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Satisfy&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --marsala: #8C3A4D;
+    --marsala-dark: #6E2C3C;
+    --marsala-darker: #5A2330;
+    --marsala-light: #B8657A;
+    --marsala-soft: #D99CAC;
+
+    --musgo: #7C8A5E;
+    --musgo-dark: #5F6E47;
+    --musgo-light: #A4B08A;
+    --musgo-soft: #C9D4B8;
+
+    --rosa-claro: #F7E1E5;
+    --rosa-clarissimo: #FBEDEF;
+    --rosa-medio: #F0CCD3;
+
+    --creme: #FBF6ED;
+    --dourado: #D9B872;
+  }
+
+  body {
+    width: 297mm;
+    min-height: 210mm;
+    background: var(--rosa-clarissimo);
+    font-family: 'Architects Daughter', cursive;
+    overflow-x: hidden;
+  }
+
+  .page {
+    width: 297mm;
+    min-height: 210mm;
+    height: 210mm;
+    background: linear-gradient(135deg, var(--creme) 0%, var(--rosa-clarissimo) 30%, var(--rosa-claro) 60%, var(--rosa-medio) 100%);
+    position: relative;
+    padding: 5mm 10mm;
+  }
+
+  /* SCREEN: fit the A4 board to the browser window, centered, no white margins */
+  @media screen {
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      margin: 0;
+    }
+    .page {
+      flex-shrink: 0;
+      transform-origin: center center;
+      box-shadow: 0 10px 40px rgba(110,44,60,0.25);
+    }
+  }
+
+  /* Decorative background hearts */
+  .bg-hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bg-heart {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.07;
+  }
+
+  /* HEADER */
+  .header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 3mm;
+  }
+  .header h1 {
+    font-family: 'Satisfy', cursive;
+    font-size: 32pt;
+    color: var(--marsala-dark);
+    text-shadow: 2px 2px 4px rgba(110,44,60,0.2);
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+  .header .subtitle {
+    font-family: 'Architects Daughter', cursive;
+    font-size: 9pt;
+    color: var(--musgo-dark);
+    margin-top: 2px;
+    letter-spacing: 2px;
+  }
+  .header-hearts {
+    color: var(--marsala-light);
+    font-size: 14pt;
+    letter-spacing: 4px;
+  }
+
+  /* LEGEND */
+  .legend {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 2mm;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    background: rgba(255,255,255,0.7);
+    border: 1.5px solid var(--musgo-light);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 7.5pt;
+    color: var(--marsala-darker);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Architects Daughter', cursive;
+  }
+
+  /* Legend items colored to match their corresponding board cell types */
+  .legend-item.legend-conversa {
+    background: linear-gradient(145deg, var(--rosa-clarissimo), var(--rosa-claro));
+    border-color: var(--marsala-soft);
+    color: #5A3038;
+  }
+  .legend-item.legend-vinho {
+    background: linear-gradient(145deg, #f3f6ec, var(--musgo-soft));
+    border-color: var(--musgo-light);
+    color: var(--musgo-dark);
+  }
+  .legend-item.legend-conexao {
+    background: linear-gradient(145deg, #fdeef1, var(--rosa-medio));
+    border-color: var(--marsala-light);
+    color: var(--marsala-darker);
+  }
+  .legend-item.legend-especial {
+    background: linear-gradient(145deg, var(--creme), #f3e6c4);
+    border-color: var(--dourado);
+    color: #8a6d23;
+  }
+  .legend-item.legend-picante {
+    background: linear-gradient(145deg, #fbe7ee, var(--marsala-soft));
+    border-color: var(--marsala);
+    color: var(--marsala-darker);
+  }
+
+  /* BOARD */
+  .board-container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 2px;
+    width: 100%;
+    height: 148mm;
+  }
+
+  .cell {
+    background: rgba(255,255,255,0.82);
+    border: 1.5px solid var(--rosa-medio);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 3px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.1s;
+    overflow: hidden;
+  }
+
+  .cell:hover {
+    transform: scale(1.04);
+    z-index: 10;
+    box-shadow: 0 3px 12px rgba(140,58,77,0.25);
+  }
+
+  /* Cell types */
+  .cell.tipo-conversa {
+    background: linear-gradient(145deg, var(--rosa-clarissimo), var(--rosa-claro));
+    border-color: var(--marsala-soft);
+  }
+  .cell.tipo-vinho {
+    background: linear-gradient(145deg, #f3f6ec, var(--musgo-soft));
+    border-color: var(--musgo-light);
+  }
+  .cell.tipo-conexao {
+    background: linear-gradient(145deg, #fdeef1, var(--rosa-medio));
+    border-color: var(--marsala-light);
+  }
+  .cell.tipo-especial {
+    background: linear-gradient(145deg, var(--creme), #f3e6c4);
+    border-color: var(--dourado);
+    box-shadow: 0 0 6px rgba(217,184,114,0.4);
+  }
+  .cell.tipo-inicio {
+    background: linear-gradient(145deg, var(--rosa-medio), var(--marsala-soft));
+    border-color: var(--marsala);
+    box-shadow: 0 0 8px rgba(140,58,77,0.3);
+  }
+  .cell.tipo-fim {
+    background: linear-gradient(145deg, var(--marsala-soft), var(--marsala-light));
+    border-color: var(--marsala-dark);
+    box-shadow: 0 0 10px rgba(110,44,60,0.4);
+  }
+
+  .cell-number {
+    font-family: 'Satisfy', cursive;
+    font-size: 10pt;
+    color: var(--marsala-dark);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1px;
+  }
+
+  .cell-icon {
+    font-size: 11pt;
+    line-height: 1;
+    margin-bottom: 1px;
+  }
+
+  .cell-text {
+    font-family: 'Architects Daughter', cursive;
+    font-size: 5.2pt;
+    color: #5A3038;
+    line-height: 1.25;
+    max-height: 3.5em;
+    overflow: hidden;
+  }
+
+  .cell.tipo-inicio .cell-text,
+  .cell.tipo-fim .cell-text {
+    font-size: 6pt;
+    font-family: 'Satisfy', cursive;
+    color: var(--marsala-darker);
+  }
+
+  /* FOOTER */
+  .footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 3mm;
+    background: linear-gradient(135deg, var(--marsala), var(--marsala-darker), var(--marsala));
+    border-radius: 12px;
+    padding: 5px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid var(--musgo-light);
+    box-shadow: 0 2px 10px rgba(110,44,60,0.3);
+  }
+  .footer-icon { font-size: 16pt; }
+  .footer-content { text-align: center; flex: 1; }
+  .footer-title {
+    font-family: 'Satisfy', cursive;
+    font-size: 11pt;
+    color: var(--rosa-clarissimo);
+    line-height: 1.1;
+  }
+  .footer-sub {
+    font-family: 'Architects Daughter', cursive;
+    font-size: 6.5pt;
+    color: var(--musgo-soft);
+    margin-top: 2px;
+  }
+
+  .cell.tipo-picante {
+    background: linear-gradient(145deg, #fbe7ee, var(--marsala-soft));
+    border-color: var(--marsala);
+    box-shadow: 0 0 5px rgba(140,58,77,0.3);
+  }
+
+  /* SORTEADOR (randomizer) */
+  .sorteador-btn {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 100;
+    background: linear-gradient(135deg, var(--marsala), var(--marsala-darker));
+    color: var(--rosa-clarissimo);
+    border: 2px solid var(--musgo-light);
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-family: 'Satisfy', cursive;
+    font-size: 16pt;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(110,44,60,0.4);
+    transition: transform 0.15s;
+  }
+  .sorteador-btn:hover { transform: scale(1.05); }
+  .sorteador-btn:active { transform: scale(0.95); }
+
+  .reiniciar-btn {
+    position: fixed;
+    bottom: 74px;
+    right: 18px;
+    z-index: 100;
+    background: transparent;
+    color: var(--marsala-darker);
+    border: none;
+    font-family: 'Architects Daughter', cursive;
+    font-size: 7.5pt;
+    text-decoration: underline;
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  .reiniciar-btn:hover { opacity: 1; }
+
+  .resultado-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(90,35,45,0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+  }
+  .resultado-overlay.show { display: flex; }
+
+  .resultado-card {
+    background: var(--creme);
+    border: 4px solid var(--dourado);
+    border-radius: 24px;
+    padding: 30px 56px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    animation: popIn 0.3s ease;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .resultado-numero {
+    font-family: 'Satisfy', cursive;
+    font-size: 60pt;
+    color: var(--marsala);
+    line-height: 1;
+  }
+  .resultado-label {
+    font-family: 'Architects Daughter', cursive;
+    font-size: 11pt;
+    color: var(--musgo-dark);
+    margin-top: 10px;
+    max-width: 320px;
+  }
+  .resultado-fechar {
+    margin-top: 16px;
+    background: var(--musgo);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 22px;
+    font-family: 'Architects Daughter', cursive;
+    font-size: 9pt;
+    cursor: pointer;
+  }
+
+  .cell.destacada {
+    animation: pulseGlow 1s ease-in-out infinite;
+    z-index: 20;
+    transform: scale(1.1);
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 8px 2px var(--dourado); }
+    50% { box-shadow: 0 0 20px 9px var(--dourado); }
+  }
+
+  @media print {
+    .sorteador-btn, .reiniciar-btn, .resultado-overlay { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sorteador (clique para sortear uma casa de 1 a 58) — fora do .page para não ser escalado -->
+<button class="sorteador-btn" onclick="sortear()">🎲 Sortear</button>
+<button class="reiniciar-btn" onclick="reiniciarSorteio()" title="Reiniciar o ciclo de sorteios">↺ reiniciar sorteio</button>
+<div class="resultado-overlay" id="resultadoOverlay">
+  <div class="resultado-card">
+    <div class="resultado-numero" id="resultadoNumero">--</div>
+    <div class="resultado-label" id="resultadoLabel"></div>
+    <button class="resultado-fechar" onclick="fecharResultado()">Vamos lá! 💕</button>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- Background hearts -->
+  <div class="bg-hearts" aria-hidden="true">
+    <span class="bg-heart" style="top:5%;left:2%">💕</span>
+    <span class="bg-heart" style="top:12%;left:88%">🌸</span>
+    <span class="bg-heart" style="top:30%;left:5%">💗</span>
+    <span class="bg-heart" style="top:55%;left:92%">💕</span>
+    <span class="bg-heart" style="top:72%;left:3%">🌹</span>
+    <span class="bg-heart" style="top:85%;left:85%">💗</span>
+    <span class="bg-heart" style="top:45%;left:48%">💞</span>
+    <span class="bg-heart" style="top:20%;left:50%">🌷</span>
+    <span class="bg-heart" style="top:65%;left:45%">💕</span>
+    <span class="bg-heart" style="top:8%;left:25%">🌸</span>
+    <span class="bg-heart" style="top:80%;left:20%">💗</span>
+    <span class="bg-heart" style="top:90%;left:60%">🌹</span>
+    <span class="bg-heart" style="top:35%;left:75%">💕</span>
+    <span class="bg-heart" style="top:15%;left:70%">🌷</span>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-hearts">✦ ♡ ✦ ♡ ✦</div>
+    <h1>Jornada do Amor</h1>
+    <div class="subtitle">✨ um jogo para dois corações ✨</div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item legend-conversa">💬 perguntas de conexão</div>
+    <div class="legend-item legend-vinho">🍷 hora do vinho</div>
+    <div class="legend-item legend-conexao">♥️ prova de casal</div>
+    <div class="legend-item legend-especial">⭐️ casa especial</div>
+    <div class="legend-item legend-picante">🌶️ ousadia a dois</div>
+  </div>
+
+  <!-- BOARD -->
+  <div class="board-container">
+    <div class="board" id="board"></div>
+  </div>
+
+  <!-- FOOTER - Carta Final -->
+  <div class="footer">
+    <div class="footer-icon">💌</div>
+    <div class="footer-content">
+      <div class="footer-title">✦ Carta Final — chegando ao último espaço ✦</div>
+      <div class="footer-sub">Cada um responde: "Depois de tudo o que vivemos até aqui, qual é a principal razão pela qual você continua me escolhendo todos os dias?" &nbsp;→&nbsp; Brinde e abraço demorado 🥂</div>
+    </div>
+    <div class="footer-icon">🥂</div>
+  </div>
+
+</div>
+
+<script>
+const cells = [
+  // Row 1: L→R (0-9)
+  { n: "✦", tipo: "inicio", icon: "🚀", text: "Início\nda jornada!" },
+  { n: 1, tipo: "conversa", icon: "💬", text: "Quando percebeu que estava se apaixonando por mim?" },
+  { n: 2, tipo: "conversa", icon: "💬", text: "O que eu faço que te faz sentir mais seguro(a)?" },
+  { n: 3, tipo: "conversa", icon: "💬", text: "Qual foi o dia mais feliz que já vivemos juntos?" },
+  { n: 4, tipo: "conexao", icon: "♥️", text: "Existe algum sonho seu que você quer que eu faça parte?" },
+  { n: 5, tipo: "conversa", icon: "💬", text: "Qual qualidade minha você admira e acho que nem percebo?" },
+  { n: 6, tipo: "conexao", icon: "♥️", text: "O que você espera que nunca mude entre nós?" },
+  { n: 7, tipo: "conexao", icon: "♥️", text: "Quando se sentiu mais orgulhoso(a) de mim?" },
+  { n: 8, tipo: "vinho", icon: "🍷", text: "Diga 3 coisas pelas quais é grato no relacionamento. Quem demorar, bebe!" },
+  { n: 9, tipo: "conversa", icon: "💬", text: "Qual lembrança nossa sempre te faz sorrir?" },
+
+  // Row 2: R→L (10-19)
+  { n: 10, tipo: "especial", icon: "⭐️", text: "Se pudesse reviver um único dia da nossa história, qual seria?" },
+  { n: 11, tipo: "vinho", icon: "🍷", text: "Conte um momento em que sentiu saudade de mim. Depois, brindem! 🥂" },
+  { n: 12, tipo: "conversa", icon: "💬", text: "Quando imagina nossa vida daqui a 10 anos, o que vê?" },
+  { n: 13, tipo: "conexao", icon: "♥️", text: "O que fazemos melhor como casal do que a maioria?" },
+  { n: 14, tipo: "vinho", icon: "🍷", text: "Fale uma característica que te encantou no início e outra que te encanta hoje. Gole juntos!" },
+  { n: 15, tipo: "conexao", icon: "♥️", text: "Qual parte da sua personalidade floresceu depois que nos conhecemos?" },
+  { n: 16, tipo: "conversa", icon: "💬", text: "Qual foi a coisa mais bonita que eu já fiz por você?" },
+  { n: 17, tipo: "especial", icon: "⭐️", text: "Olhem nos olhos um do outro por 60 segundos sem falar. 👀" },
+  { n: 18, tipo: "vinho", icon: "🍷", text: "Qual foi o maior aprendizado que nosso relacionamento te trouxe? Brindem ao final!" },
+  { n: 19, tipo: "conexao", icon: "♥️", text: "Existe algo que gostaria de viver comigo e ainda não me contou?" },
+
+  // Row 3: L→R (20-29)
+  { n: 20, tipo: "conversa", icon: "💬", text: "Qual é seu maior desejo para nós nos próximos anos?" },
+  { n: 21, tipo: "conexao", icon: "♥️", text: "Cada um faz uma promessa para os próximos 12 meses. 💍" },
+  { n: 22, tipo: "conversa", icon: "💬", text: "Qual é sua lembrança favorita de um abraço meu?" },
+  { n: 23, tipo: "especial", icon: "⭐️", text: "Façam uma lista de 5 coisas que querem viver juntos antes do próximo Dia dos Namorados! 📝" },
+  { n: 24, tipo: "vinho", icon: "🍷", text: "Diga algo que nunca me agradeceu adequadamente. Tomem um gole." },
+  { n: 25, tipo: "conversa", icon: "💬", text: "Qual momento nosso te fez pensar: 'É essa pessoa que quero ao meu lado'?" },
+  { n: 26, tipo: "conexao", icon: "♥️", text: "O que você gostaria que eu soubesse sobre você, mas talvez nunca tenha perguntado?" },
+  { n: 27, tipo: "conversa", icon: "💬", text: "Qual foi a conversa mais importante que já tivemos?" },
+  { n: 28, tipo: "vinho", icon: "🍷", text: "Brinde descrevendo o que mais admira um no outro. 🥂" },
+  { n: 29, tipo: "conexao", icon: "♥️", text: "O que te faz sentir mais próximo(a) de mim?" },
+
+  // Row 4: R→L (30-39)
+  { n: 30, tipo: "conexao", icon: "♥️", text: "Completem: 'Eu me sinto mais amado(a) quando você…'" },
+  { n: 31, tipo: "conversa", icon: "💬", text: "Qual é um medo seu sobre relacionamentos que ainda carrega?" },
+  { n: 32, tipo: "especial", icon: "⭐️", text: "Cada um escreve uma qualidade do outro num papel. Leiam em voz alta. 💌" },
+  { n: 33, tipo: "conexao", icon: "♥️", text: "O que vocês fazem muito bem quando enfrentam problemas juntos?" },
+  { n: 34, tipo: "vinho", icon: "🍷", text: "Completem: 'Se eu pudesse te dar uma certeza para o futuro, seria…' Brindem!" },
+  { n: 35, tipo: "conversa", icon: "💬", text: "Qual foi a vez em que você mais precisou de mim?" },
+  { n: 36, tipo: "conexao", icon: "♥️", text: "Diga uma coisa que gostariam de fazer mais vezes juntos. 🌟" },
+  { n: 37, tipo: "conversa", icon: "💬", text: "Existe algo que gostaria que eu entendesse melhor sobre você?" },
+  { n: 38, tipo: "especial", icon: "⭐️", text: "Escrevam juntos uma meta para o relacionamento e guardem o papel. 📜" },
+  { n: 39, tipo: "vinho", icon: "🍷", text: "Cada um fala um momento do relacionamento que jamais quer esquecer. Brindem! 🥂" },
+
+  // Row 5: L→R (40-49)
+  { n: 40, tipo: "conexao", icon: "♥️", text: "Qual foi a maior prova de amor que você sentiu vindo de mim?" },
+  { n: 41, tipo: "conversa", icon: "💬", text: "Completem: 'Eu me sinto irresistivelmente atraído(a) por você quando…'" },
+  { n: 42, tipo: "especial", icon: "⭐️", text: "Momento inesquecível: contem a mesma lembrança e vejam o que cada um recorda diferente! 🧠" },
+  { n: 43, tipo: "vinho", icon: "🍷", text: "Verdade ou gole: respondam uma pergunta que o outro escolher. Quem não quiser, toma uma tacinha!" },
+  { n: 44, tipo: "vinho", icon: "🍷", text: "Desafio da memória: quem lembrar mais detalhes do primeiro encontro ganha. O outro bebe uma tacinha! 🏆" },
+  { n: 45, tipo: "vinho", icon: "🍷", text: "O que você espera que estejamos comemorando juntos daqui a 10 anos? Brindem com vinho! 🥂" },
+  { n: 46, tipo: "picante", icon: "🌶️", text: "Vale 1 minuto de lambidinha no pescoço — quem sorteou recebe! 😏" },
+  { n: 47, tipo: "picante", icon: "🌶️", text: "Vale uma mordidinha… onde quiser. 😈" },
+  { n: 48, tipo: "picante", icon: "🌶️", text: "Vale 2 minutos de pausa para um beijo. Aguenta? 💋" },
+  { n: 49, tipo: "conexao", icon: "♥️", text: "Qual é o momento que mais te faz ter certeza de mim?" },
+
+  // Row 6: R→L (50-59)
+  { n: 50, tipo: "conversa", icon: "💬", text: "O que você mais ama na forma como nos amamos?" },
+  { n: 51, tipo: "especial", icon: "⭐️", text: "Cada um diz uma frase que resume o que o outro significa. 💫" },
+  { n: 52, tipo: "vinho", icon: "🍷", text: "Digam uma lembrança que te fez rir até a barriga doer. Quem rir primeiro, bebe!" },
+  { n: 53, tipo: "conexao", icon: "♥️", text: "Que conselho você daria para o casal que éramos no início?" },
+  { n: 54, tipo: "picante", icon: "🌶️", text: "Reprise! Vale mais 1 minuto de lambidinha no pescoço. 🔥" },
+  { n: 55, tipo: "vinho", icon: "🍷", text: "Contem como se conheceram do ponto de vista um do outro. Brindem!" },
+  { n: 56, tipo: "picante", icon: "🌶️", text: "Reprise! Vale mais 2 minutos de beijo. Dessa vez sem parar. 💋🔥" },
+  { n: 57, tipo: "conexao", icon: "♥️", text: "Qual foi o seu momento favorito desta noite?" },
+  { n: 58, tipo: "especial", icon: "⭐️", text: "Cada um dá um abraço longo e diz uma coisa que nunca disse antes. 🤍" },
+  { n: "♡", tipo: "fim", icon: "💌", text: "Carta\nFinal ↓" },
+];
+
+const board = document.getElementById('board');
+
+// 6×10 snake grid
+const grid = Array.from({length: 6}, () => Array(10).fill(null));
+
+for (let c = 0; c < 10; c++) grid[0][c] = cells[c];       // L→R
+for (let c = 0; c < 10; c++) grid[1][9-c] = cells[10+c];  // R→L
+for (let c = 0; c < 10; c++) grid[2][c] = cells[20+c];    // L→R
+for (let c = 0; c < 10; c++) grid[3][9-c] = cells[30+c];  // R→L
+for (let c = 0; c < 10; c++) grid[4][c] = cells[40+c];    // L→R
+for (let c = 0; c < 10; c++) grid[5][9-c] = cells[50+c];  // R→L
+
+for (let r = 0; r < 6; r++) {
+  for (let c = 0; c < 10; c++) {
+    const cell = grid[r][c];
+    const div = document.createElement('div');
+    div.className = `cell tipo-${cell.tipo}`;
+    if (typeof cell.n === 'number') {
+      div.id = `cell-${cell.n}`;
+    }
+
+    let arrow = '';
+    if (r === 0 && c === 9) arrow = '↓';
+    if (r === 1 && c === 0) arrow = '↓';
+    if (r === 2 && c === 9) arrow = '↓';
+    if (r === 3 && c === 0) arrow = '↓';
+    if (r === 4 && c === 9) arrow = '↓';
+
+    div.innerHTML = `
+      <div class="cell-number">${cell.n}</div>
+      <div class="cell-icon">${cell.icon}</div>
+      <div class="cell-text">${cell.text}${arrow ? '<br><span style="font-size:8pt;color:var(--marsala)">'+arrow+'</span>' : ''}</div>
+    `;
+    board.appendChild(div);
+  }
+}
+
+// SORTEADOR — sorteia uma casa de 1 a 58 ao clicar, com animação,
+// destaca a casa correspondente e NÃO REPETE números até que todos
+// os 58 já tenham saído (depois disso, embaralha um novo ciclo).
+const SORTEADOR_MAX = 58;
+const POOL_STORAGE_KEY = 'jornadaDoAmorPool';
+let sorteioEmAndamento = false;
+let poolNumeros = [];
+
+function embaralhar(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function novoCicloDeNumeros() {
+  return embaralhar(Array.from({ length: SORTEADOR_MAX }, (_, i) => i + 1));
+}
+
+function carregarPool() {
+  try {
+    const salvo = localStorage.getItem(POOL_STORAGE_KEY);
+    if (salvo) {
+      const arr = JSON.parse(salvo);
+      if (Array.isArray(arr) && arr.length > 0 && arr.every(n => n >= 1 && n <= SORTEADOR_MAX)) {
+        return arr;
+      }
+    }
+  } catch (e) {
+    // localStorage indisponível — segue com pool em memória
+  }
+  return novoCicloDeNumeros();
+}
+
+function salvarPool() {
+  try {
+    localStorage.setItem(POOL_STORAGE_KEY, JSON.stringify(poolNumeros));
+  } catch (e) {
+    // ignora se não houver localStorage
+  }
+}
+
+poolNumeros = carregarPool();
+
+function sortear() {
+  if (sorteioEmAndamento) return;
+  sorteioEmAndamento = true;
+
+  const overlay = document.getElementById('resultadoOverlay');
+  const numeroEl = document.getElementById('resultadoNumero');
+  const labelEl = document.getElementById('resultadoLabel');
+
+  // remove destaque anterior
+  document.querySelectorAll('.cell.destacada').forEach(c => c.classList.remove('destacada'));
+
+  let cicloReiniciado = false;
+  if (poolNumeros.length === 0) {
+    poolNumeros = novoCicloDeNumeros();
+    cicloReiniciado = true;
+  }
+
+  labelEl.textContent = '';
+  overlay.classList.add('show');
+
+  let voltas = 0;
+  const totalVoltas = 14;
+  const interval = setInterval(() => {
+    numeroEl.textContent = Math.floor(Math.random() * SORTEADOR_MAX) + 1;
+    voltas++;
+    if (voltas >= totalVoltas) {
+      clearInterval(interval);
+
+      const numeroFinal = poolNumeros.pop();
+      salvarPool();
+
+      numeroEl.textContent = numeroFinal;
+      const restantes = poolNumeros.length;
+      labelEl.textContent = cicloReiniciado
+        ? `Começou um novo ciclo! Vão para a casa nº ${numeroFinal} ✨`
+        : (restantes > 0
+            ? `Vão para a casa nº ${numeroFinal}! ✨ (faltam ${restantes} casas neste ciclo)`
+            : `Vão para a casa nº ${numeroFinal}! ✨ Essa foi a última do ciclo — o próximo sorteio recomeça! 🔄`);
+
+      const alvo = document.getElementById(`cell-${numeroFinal}`);
+      if (alvo) {
+        alvo.classList.add('destacada');
+        alvo.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+      }
+      sorteioEmAndamento = false;
+    }
+  }, 70);
+}
+
+function fecharResultado() {
+  document.getElementById('resultadoOverlay').classList.remove('show');
+}
+
+// AJUSTE DE TELA — escala o tabuleiro (desenhado em mm, formato A4 paisagem)
+// para caber inteiro na janela do navegador, sem cortar nem deixar faixas brancas.
+function ajustarTamanhoTela() {
+  const page = document.querySelector('.page');
+  if (!page) return;
+
+  // 297mm x 210mm convertidos para pixels (96dpi)
+  const PAGE_W = 297 * 96 / 25.4;
+  const PAGE_H = 210 * 96 / 25.4;
+
+  const scaleX = window.innerWidth / PAGE_W;
+  const scaleY = window.innerHeight / PAGE_H;
+  const scale = Math.min(scaleX, scaleY);
+
+  page.style.transform = `scale(${scale})`;
+}
+
+window.addEventListener('resize', ajustarTamanhoTela);
+window.addEventListener('load', ajustarTamanhoTela);
+ajustarTamanhoTela();
+
+function reiniciarSorteio() {
+  poolNumeros = novoCicloDeNumeros();
+  salvarPool();
+  document.querySelectorAll('.cell.destacada').forEach(c => c.classList.remove('destacada'));
+  const labelEl = document.getElementById('resultadoLabel');
+  const numeroEl = document.getElementById('resultadoNumero');
+  const overlay = document.getElementById('resultadoOverlay');
+  numeroEl.textContent = '🔄';
+  labelEl.textContent = 'Sorteio reiniciado! Todas as 58 casas estão de volta no baralho.';
+  overlay.classList.add('show');
+}
+</script>
+
+</body>
+</html>
